@@ -1,0 +1,1 @@
+{"background_color":"#0f172a","description":"Lab project: Web Push architecture with VAPID, segments, quiet hours, caps and tracking. Mock transport.","display":"standalone","icons":[{"sizes":"any","src":"icon.svg","type":"image/svg+xml"}],"name":"Push Notification System Lab","short_name":"Push Lab","start_url":".","theme_color":"#0f172a"}

@@ -1,0 +1,1 @@
+{"description":"Lab project: Web Push architecture — VAPID JWT signing, subscription registry, segments, quiet hours, frequency caps, scheduling, tracking. Mock transport, synthetic data.","engines":{"node":">=18"},"name":"push-notification-system-lab","private":true,"scripts":{"start":"node server.js","test":"node test/run-tests.js"},"version":"1.0.0"}

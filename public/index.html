@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Push Notification System Lab — Ayomide Titus Alonge</title>
+<meta name="description" content="Lab project: Web Push architecture — VAPID, segments, quiet hours, frequency caps, tracking. Mock transport, synthetic data.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <p class="badge">LAB PROJECT · MOCK PUSH TRANSPORT · SYNTHETIC DATA</p>
+  <h1>Push Notification System Lab</h1>
+  <p>VAPID-signed Web Push architecture: subscription registry, topic segments,
+     per-timezone quiet hours, frequency caps, scheduling and click tracking.
+     Delivery here is a labelled mock — no notification leaves this machine.</p>
+</header>
+
+<main>
+  <section aria-labelledby="subscribe-h">
+    <h2 id="subscribe-h">1 · Subscribe this browser</h2>
+    <p>Real path: service worker + Notification permission + PushManager with the
+       server's VAPID applicationServerKey. If push is unavailable, a labelled
+       mock subscription is registered instead so the loop still demos.</p>
+    <label>Topics <input id="topics" value="news,offers"></label>
+    <button id="subscribe">Enable notifications</button>
+    <button id="unsubscribe" disabled>Unsubscribe</button>
+    <p id="sub-status" role="status"></p>
+  </section>
+
+  <section aria-labelledby="compose-h">
+    <h2 id="compose-h">2 · Compose &amp; send</h2>
+    <label>Title <input id="title" maxlength="80" value="Matchday is here"></label>
+    <label>Body <input id="body" maxlength="240" value="Kick-off in one hour. Tap for the lineup."></label>
+    <label>Topic segment
+      <select id="topic"><option value="">Everyone</option><option>news</option><option>offers</option></select>
+    </label>
+    <label>Frequency cap / day <input id="cap" type="number" min="1" max="20" value="3"></label>
+    <label><input id="quiet" type="checkbox" checked> Respect quiet hours (22:00–08:00 local)</label>
+    <button id="send">Send via mock transport</button>
+    <button id="local-notify">Show a real local notification</button>
+    <pre id="send-result" aria-live="polite"></pre>
+  </section>
+
+  <section aria-labelledby="stats-h">
+    <h2 id="stats-h">3 · Delivery &amp; click tracking</h2>
+    <button id="refresh-stats">Refresh stats</button>
+    <pre id="stats"></pre>
+    <h3>Subscribers</h3>
+    <pre id="subs"></pre>
+  </section>
+</main>
+
+<footer><p>Built by Ayomide Titus Alonge, Ibadan, Nigeria. Lab work — see README for
+what is real (VAPID JWT), what is mock (transport), and the production steps
+(aes128gcm payload encryption, real push services).</p></footer>
+<script src="app.js"></script>
+</body>
+</html>
